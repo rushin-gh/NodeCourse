@@ -1,31 +1,70 @@
 const express = require('express');
+// const { use } = require('react');
 const app = express();
 
 
-app.use('/johny', (req, resp) => {
-    resp.send('Hello from Johny sins')
+app.get('/user/:id', (req, resp) => {
+    
+    let user = 'User doesnt exist';
+
+    // const queryParams = req.query;
+    const urlParams = req.params;
+
+    if (urlParams.id == 1) {
+        user = {
+            'name': 'Rushi'
+        }
+    } else if (urlParams.id == 2) {
+        user = {
+            'name': 'Sushi'
+        }
+    } else if (urlParams.id == 3) {
+        user = {
+            'name': 'Mushi'
+        }
+    } else if (urlParams.id == 4) {
+        user = {
+            'name': 'Kushi'
+        }
+    }
+
+    if (user === 'User doesnt exist') {
+        resp.status(400).send(user);
+    }
+    resp.status(200).send(user);
+})
+
+app.post('/user', (req, resp) => {
+    resp.send('User saved to the database');
 });
 
-app.use('/monty', (req, resp) => {
-    resp.send('Hello from Monty bhai')
+app.put('/user', (req, resp) => {
+    resp.send('User put in the database');
 });
 
-app.use('/sonty', (req, resp) => {
-    resp.send('Hello from Sonty bhai')
+app.patch('/user', (req, resp) => {
+    resp.send('User patched in the database');
 });
 
-app.use('/ronty', (req, resp) => {
-    resp.send('Hello from Ronty bhai')
+app.delete('/user', (req, resp) => {
+    resp.send('User deleted from database');
 });
 
 
-app.use('/zonty', (req, resp) => {
-    resp.send('Hello from Zonty bhai')
+app.use('/api', (req, resp) => {
+    resp.send('Request successful!');
 });
 
-app.use((req, resp) => {
-    resp.send('Hello Node');
+app.use('/api/2', (req, resp) => {
+    resp.send('Suchins Data retrieved!');
 });
+
+
+
+app.use('/', (req, resp) => {
+    resp.send('Something went wrong!');
+})
+
 
 app.listen(1234, () => {
     console.log('ok');

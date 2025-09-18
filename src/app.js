@@ -1,31 +1,27 @@
 const express = require('express');
-// const { use } = require('react');
+const { adminAuth } = require('./middleware/auth');
+
+
 const app = express();
 
-app.use('/3',
-    [(req, resp, next) => {
-        console.log('First request');
-        // next();
-        resp.send('Sending response from first');
-    },
-    (req, resp,next) => {
-        console.log('Second request');
-        // resp.send('Sending response from Second');
-        next();
-    }],
-    (req, resp, next) => {
-        console.log('Third request');
-        // resp.send('Sending response from Third');
-        next();
-    },
-    (req, resp, next) => {
-        console.log('Fourth request');
-        // resp.send('Sending response from Fourth');
-        // next();
-    }
-)
+app.get('/admin/GetAllUsers', (req, res) => {
+    console.log('Getting all users');
+    res.send('List of users');
+});
+
+app.use('/admin', adminAuth);
+
+app.post('/admin/DeleteUser', (req, res) => {
+    console.log('Deleting user');
+    res.send('Delete user');
+});
+
+app.post('/admin/CreateUser', (req, res) => {
+    console.log('Creating user');
+    res.send('Create user');
+});
 
 
-app.listen(1234, () => {
-    console.log('ok');
+app.listen(3000, () => {
+    console.log('Server is up!');
 });
